@@ -1,0 +1,279 @@
+{
+ "a1_amount_only": {
+  "issues": [],
+  "kind": "amount_only",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": 4500000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": null,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 4500000,
+    "due_date": null,
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": null,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   }
+  ],
+  "ratio_all_none": true,
+  "source": "table",
+  "total_fen": 9000000
+ },
+ "a2_amount_only_mismatch": {
+  "issue_contains": "金额合计",
+  "issues": [
+   "milestone_sum_mismatch"
+  ],
+  "kind": "amount_only",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": 5000000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": null,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 5000000,
+    "due_date": null,
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": null,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   }
+  ],
+  "ratio_all_none": true,
+  "source": "table",
+  "total_fen": 14000000
+ },
+ "p1_paragraph_basic": {
+  "issues": [],
+  "kind": "paragraph",
+  "llm_calls_zero": false,
+  "milestones": [
+   {
+    "amount_fen": 6000000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 3000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 12000000,
+    "due_date": null,
+    "name": "进度款",
+    "page_no": 1,
+    "ratio_bp": 6000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   },
+   {
+    "amount_fen": 2000000,
+    "due_date": "2027-02-28",
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": 1000,
+    "seq": 3,
+    "trigger_type": "fixed_date"
+   }
+  ],
+  "source": "doc010",
+  "total_fen": 20000000
+ },
+ "p2_paragraph_ratio_mismatch": {
+  "issue_contains": "比例合计",
+  "issues": [
+   "milestone_sum_mismatch"
+  ],
+  "kind": "paragraph",
+  "llm_calls_zero": false,
+  "milestones": [
+   {
+    "amount_fen": 5400000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 4000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 5400000,
+    "due_date": null,
+    "name": "进度款",
+    "page_no": 1,
+    "ratio_bp": 4000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   },
+   {
+    "amount_fen": 2700000,
+    "due_date": "2027-03-31",
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": 1000,
+    "seq": 3,
+    "trigger_type": "fixed_date"
+   }
+  ],
+  "source": "doc010",
+  "total_fen": 13500000
+ },
+ "r1_ratio_only": {
+  "amount_all_none": true,
+  "issues": [],
+  "kind": "ratio_only",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": null,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 3000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": null,
+    "due_date": null,
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": 7000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   }
+  ],
+  "source": "table",
+  "total_fen": 12000000
+ },
+ "r2_ratio_only_mismatch": {
+  "amount_all_none": true,
+  "issue_contains": "比例合计",
+  "issues": [
+   "milestone_sum_mismatch"
+  ],
+  "kind": "ratio_only",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": null,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 5000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": null,
+    "due_date": null,
+    "name": "进度款",
+    "page_no": 1,
+    "ratio_bp": 4000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   }
+  ],
+  "source": "table",
+  "total_fen": 12000000
+ },
+ "t1_table_basic": {
+  "issues": [],
+  "kind": "table",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": 4200000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 3000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 7000000,
+    "due_date": null,
+    "name": "进度款",
+    "page_no": 1,
+    "ratio_bp": 5000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   },
+   {
+    "amount_fen": 2800000,
+    "due_date": "2026-12-31",
+    "name": "尾款",
+    "page_no": 1,
+    "ratio_bp": 2000,
+    "seq": 3,
+    "trigger_type": "fixed_date"
+   }
+  ],
+  "source": "table",
+  "total_fen": 14000000
+ },
+ "t2_table_ratio_mismatch": {
+  "issue_contains": "比例合计",
+  "issues": [
+   "milestone_sum_mismatch"
+  ],
+  "kind": "table",
+  "llm_calls_zero": true,
+  "milestones": [
+   {
+    "amount_fen": 3000000,
+    "due_date": null,
+    "name": "首付款",
+    "page_no": 1,
+    "ratio_bp": 3000,
+    "seq": 1,
+    "trigger_type": "after_sign"
+   },
+   {
+    "amount_fen": 5000000,
+    "due_date": null,
+    "name": "进度款",
+    "page_no": 1,
+    "ratio_bp": 5000,
+    "seq": 2,
+    "trigger_type": "after_acceptance"
+   },
+   {
+    "amount_fen": 1500000,
+    "due_date": "2026-11-30",
+    "name": "第三期款",
+    "page_no": 2,
+    "ratio_bp": 1500,
+    "seq": 3,
+    "trigger_type": "fixed_date"
+   },
+   {
+    "amount_fen": 1000000,
+    "due_date": "2027-01-15",
+    "name": "尾款",
+    "page_no": 2,
+    "ratio_bp": 1000,
+    "seq": 4,
+    "trigger_type": "fixed_date"
+   }
+  ],
+  "source": "table",
+  "total_fen": 10500000
+ }
+}

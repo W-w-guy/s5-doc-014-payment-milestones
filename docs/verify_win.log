@@ -1,0 +1,15 @@
+[PASS] AC0 夹具与手写定义一致（可复现）  [CHECK] 夹具与期望输出一致  8/8  PASS
+[PASS] AC0.1 8 份夹具覆盖 4 类各 2 份  n=8 {'amount_only': 2, 'paragraph': 2, 'ratio_only': 2, 'table': 2}
+[PASS] AC1 节点数量/顺序/ratio_bp 与期望一致  35 passed
+[PASS] AC2 比例合计不等 100% 报 milestone_sum_mismatch  8 passed
+[PASS] AC3 只写比例时 amount_fen 为空  5 passed
+[PASS] AC4 表格式夹具不调用大模型  6 passed
+[PASS] AC5 契约/日期规则/复核队列  15 passed
+[PASS] AC6 全量测试  69 passed
+[PASS] AC6.1 分项之和 == 全量  35 + 8 + 5 + 6 + 15 = 69 / 全量 69
+[PASS] AC7 变异自测  CAUGHT 16 / MISSED 0 / INVALID 0
+[PASS] AC8 包内无真实个人信息/客户名称  scanned=27 hits=0
+[PASS] AC9 打包闸门与扫描器自测  GATE SELFTEST PASS（0 项失败）
+[PASS] AC10 打包幂等（连打两次同 sha256）  72ac3be76390161e...
+
+SUMMARY 13/13 PASS | SKIP 0（未真跑，不计入通过）
