@@ -37,7 +37,7 @@ E2 原文（质量要求）：变异测试——把规则改坏后断言必须�
 【一键复跑】
 
 复核命令：python verify.py --strict
-实际输出原文（Windows 11 / Python 3.11.7，从交付 zip 解压到全新目录后运行）：
+实际输出原文（Windows 11 / Python 3.11.7，把交付 zip 解压到全新目录后运行，同 docs/verify_win.log）：
 [PASS] AC0 夹具与手写定义一致（可复现）  [CHECK] 夹具与期望输出一致  8/8  PASS
 [PASS] AC0.1 8 份夹具覆盖 4 类各 2 份  n=8 {'amount_only': 2, 'paragraph': 2, 'ratio_only': 2, 'table': 2}
 [PASS] AC1 节点数量/顺序/ratio_bp 与期望一致  35 passed
@@ -48,10 +48,30 @@ E2 原文（质量要求）：变异测试——把规则改坏后断言必须�
 [PASS] AC6 全量测试  69 passed
 [PASS] AC6.1 分项之和 == 全量  35 + 8 + 5 + 6 + 15 = 69 / 全量 69
 [PASS] AC7 变异自测  CAUGHT 16 / MISSED 0 / INVALID 0
-[PASS] AC8 包内无真实个人信息/客户名称  scanned=27 hits=0
+[PASS] AC8 包内无真实个人信息/客户名称  scanned=30 hits=0
 [PASS] AC9 打包闸门与扫描器自测  GATE SELFTEST PASS（0 项失败）
-[PASS] AC10 打包幂等（连打两次同 sha256）  72ac3be76390161e...
+[PASS] AC10 打包幂等（连打两次同 sha256）  两次一致
+
 SUMMARY 13/13 PASS | SKIP 0（未真跑，不计入通过）
+
+实际输出原文（Ubuntu 22.04 / Python 3.12.3，git clone 后运行，同 docs/verify_ubuntu.log）：
+[PASS] AC0 夹具与手写定义一致（可复现）  [CHECK] 夹具与期望输出一致  8/8  PASS
+[PASS] AC0.1 8 份夹具覆盖 4 类各 2 份  n=8 {'amount_only': 2, 'paragraph': 2, 'ratio_only': 2, 'table': 2}
+[PASS] AC1 节点数量/顺序/ratio_bp 与期望一致  35 passed
+[PASS] AC2 比例合计不等 100% 报 milestone_sum_mismatch  8 passed
+[PASS] AC3 只写比例时 amount_fen 为空  5 passed
+[PASS] AC4 表格式夹具不调用大模型  6 passed
+[PASS] AC5 契约/日期规则/复核队列  15 passed
+[PASS] AC6 全量测试  69 passed
+[PASS] AC6.1 分项之和 == 全量  35 + 8 + 5 + 6 + 15 = 69 / 全量 69
+[PASS] AC7 变异自测  CAUGHT 16 / MISSED 0 / INVALID 0
+[PASS] AC8 包内无真实个人信息/客户名称  scanned=30 hits=0
+[PASS] AC9 打包闸门与扫描器自测  GATE SELFTEST PASS（0 项失败）
+[PASS] AC10 打包幂等（连打两次同 sha256）  两次一致
+
+SUMMARY 13/13 PASS | SKIP 0（未真跑，不计入通过）
+
+跨平台一致性说明：两侧 13 项结论与 69 条测试、16 处变异完全一致；SHA256SUMS 内 30 个文件在两侧 sha256sum -c 均 0 条 FAILED。zip 自身字节不跨平台可比——同一份源码在不同 zlib 实现下 deflate 输出不同（Windows 侧 3696909d…、Ubuntu 侧 07e7a21f…），故幂等性只声明同平台连打两次一致（AC10），跨平台比对对象是文件内容而非 zip 字节。
 
 【实现过程中修掉的四个真实缺陷】
 
